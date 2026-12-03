@@ -46,8 +46,8 @@
         <docker.image.prefix>springcommunity</docker.image.prefix>
 
         <!-- SonarQube configuration -->
-        <sonar.organization>itm-projectx-vortex</sonar.organization>
-        <sonar.projectKey>itm-projectx-vortex_petclinic-rest</sonar.projectKey>
+        <sonar.organization>itmethods-inc</sonar.organization>
+        <sonar.projectKey>itmethods-inc_petclinic-rest</sonar.projectKey>
         <!-- The factory skills are not product code. Keep them out of the analysis. -->
         <sonar.exclusions>.agents/**</sonar.exclusions>
         <!-- The factory worker pod scans as root. Without this, the dependency scan skips

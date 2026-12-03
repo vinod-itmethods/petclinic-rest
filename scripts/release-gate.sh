@@ -10,7 +10,7 @@
 # Environment:
 #   SONAR_TOKEN        Token that can browse the project. Required, except with --response-file.
 #   SONAR_HOST_URL     Default: https://sonarcloud.io
-#   SONAR_PROJECT_KEY  Default: itm-projectx-vortex_petclinic-rest
+#   SONAR_PROJECT_KEY  Default: itmethods-inc_petclinic-rest
 #   SONAR_BRANCH       Default: master
 #
 # Exit status: 0 when the gate is OK, 1 when it is not OK, 2 for a usage or API error.
@@ -20,7 +20,7 @@
 set -euo pipefail
 
 sonar_host_url="${SONAR_HOST_URL:-https://sonarcloud.io}"
-project_key="${SONAR_PROJECT_KEY:-itm-projectx-vortex_petclinic-rest}"
+project_key="${SONAR_PROJECT_KEY:-itmethods-inc_petclinic-rest}"
 branch="${SONAR_BRANCH:-master}"
 response_file=""
 

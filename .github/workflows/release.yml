@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SONAR_PROJECT_KEY: itm-projectx-vortex_petclinic-rest
+  SONAR_PROJECT_KEY: itmethods-inc_petclinic-rest
   SONAR_BRANCH: master
 
 jobs:
