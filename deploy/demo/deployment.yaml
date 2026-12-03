@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: petclinic-rest
+  labels:
+    app.kubernetes.io/name: petclinic-rest
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: petclinic-rest
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: petclinic-rest
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: petclinic-rest
+          # kustomization.yaml sets the image. scripts/deploy-demo.sh replaces it.
+          image: petclinic-rest:dev
+          imagePullPolicy: IfNotPresent
+          env:
+            # The default profiles of the app: H2 in memory and Spring Data JPA.
+            - name: SPRING_PROFILES_ACTIVE
+              value: h2,spring-data-jpa
+          ports:
+            - name: http
+              containerPort: 9966
+          readinessProbe:
+            httpGet:
+              path: /petclinic/actuator/health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+              ephemeral-storage: 64Mi
+            limits:
+              memory: 768Mi
+              ephemeral-storage: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL

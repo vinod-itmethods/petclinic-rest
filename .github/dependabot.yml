@@ -1,0 +1,10 @@
+version: 2
+updates:
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    # Sonar demo: no version-update pull requests. They would mix with the factory pull requests.
+    open-pull-requests-limit: 0
+    labels:
+      - "dependencies"
