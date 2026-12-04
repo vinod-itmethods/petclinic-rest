@@ -6,6 +6,7 @@ name: Java CI on master branch
 on:
   push:
     branches: [ master ]
+  workflow_dispatch:   # run by hand from the Actions tab
 
 jobs:
   build:
